@@ -1,0 +1,21 @@
+#!/bin/sh
+# Lançador do ARA 349 — Geometria Hiperbólica em Odin.
+# Usa ODIN do ambiente, ou "odin" do PATH, ou ~/odin/odin.
+# Requer o compilador Odin (https://odin-lang.org); zero dependências.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ ! -x build/ara349 ]; then
+  ODIN_BIN="${ODIN:-}"
+  if [ -z "$ODIN_BIN" ]; then
+    if command -v odin >/dev/null 2>&1; then ODIN_BIN=odin;
+    elif [ -x "$HOME/odin/odin" ]; then ODIN_BIN="$HOME/odin/odin";
+    else
+      echo "Erro: compilador Odin não encontrado (procurei por odin no PATH e ~/odin/odin)." >&2
+      echo "Instale o Odin (https://github.com/odin-lang/Odin/releases) ou aponte ODIN para ele." >&2
+      exit 1
+    fi
+  fi
+  mkdir -p build
+  "$ODIN_BIN" build src -collection:lib=src -out:build/ara349 || exit 1
+fi
+exec ./build/ara349 "$@"
