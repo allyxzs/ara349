@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar o Odin dev-2026-12
+        run: |
+          curl -fsSL -o /tmp/odin.tar.gz \
+            https://github.com/odin-lang/Odin/releases/download/dev-2026-12/odin-linux-amd64-dev-2026-12.tar.gz
+          mkdir -p "$HOME/odin"
+          tar xzf /tmp/odin.tar.gz -C "$HOME/odin" --strip-components=1 --no-same-owner
+          echo "$HOME/odin" >> "$GITHUB_PATH"
+      - name: Testes
+        run: |
+          chmod +x bin/ara349
+          make test
+      - name: Build
+        run: make build
+      - name: Versão e demo
+        run: |
+          ./bin/ara349 --version
+          ./bin/ara349 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
