@@ -113,7 +113,7 @@ main :: proc() {
 	verifica(&t, "Cayley preserva distância", perto(ara349.distancia_semiplano(ara349.para_semiplano(meio), ara349.para_semiplano(ara349.ponto(0.1, 0.2))), ara349.distancia(meio, ara349.ponto(0.1, 0.2))))
 
 	// json / svg / demo
-	verifica(&t, "JSON objeto", ara349.json_objeto({{"n", ara349.json_numero(349)}}) == "\"{\"n\": 349.000000}\"")
+	verifica(&t, "JSON objeto", ara349.json_objeto({{"n", ara349.json_numero(349)}}) == "{\"n\": 349.000000}")
 	verifica(&t, "JSON escapa aspas", ara349.json_texto("a\"b") == "\"a\\\"b\"")
 	grafico := ara349.gerar_grafico_svg()
 	verifica(&t, "grafico começa com <svg", grafico[:4] == "<svg")
